@@ -1,0 +1,49 @@
+<core:FragmentDefinition
+	xmlns:unified="sap.ui.unified"
+	xmlns:upload="sap.m.upload"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:smartForm="sap.ui.comp.smartform"
+	xmlns:smartField="sap.ui.comp.smartfield"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<VBox>
+		<form:SimpleForm id="idInfo" editable="true" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"  singleContainerFullSize="false" layout="ResponsiveGridLayout"
+		
+			columnsM="2"
+			columnsL="3"
+			columnsXL="3">
+			<form:content>
+				<core:Title text="" />
+				<Label text="{i18n>Identity}" required="true"/>
+				<RadioButtonGroup id="idIdentityGroup" columns="2" width="100%" select="onIdentitySelect" selectedIndex="{DataModel>/isIdentity}" >
+					<RadioButton id="idYes" text="Yes" />
+					<RadioButton id="idNo" text="No" />
+				</RadioButtonGroup>
+				<Label text="{i18n>Designation}"/>
+				<Input id="idDesignation" value="{DataModel>/designation}" type="Text" change="onLiveChange" editable="{DataModel>/isAutoPopulated}" />
+				<Label text="{i18n>PhoneNumber}"/>
+				<Input id="idPhoneNumber" value="{DataModel>/phoneNumber}" maxLength="10" change="onLiveChange"/>
+				<core:Title text="" />
+				<Label text="{i18n>Name}"/>
+				<Input value="{DataModel>/empName}" maxLength="50" editable="{DataModel>/isAutoPopulated}" />
+				<Label text="{i18n>Department}"/>
+				<Input id="idDepartment"  valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onDepartmentValueHelp" value="{DataModel>/departmentName}" editable="{DataModel>/isAutoPopulated}" />
+				<Label text="{i18n>EmailID}" required="true"/>
+				<Input id="idEmailID" value="{DataModel>/emailID}" valueState="{DataModel>/emailIDState}" valueStateText="{DataModel>/emailIDText}" type="Email" change="onLiveChange" />
+				
+				
+				<core:Title text="" />
+				<Label text="{i18n>ADPCode}"/>
+				<Input value="{DataModel>/empID}" maxLength="20" editable="{DataModel>/isAutoPopulated}" />
+				<Label text="{i18n>Location}"  required="{DataModel>/isPersonalInfoLocation}" />
+				 <Input id="idPersonalLocation"  valueHelpOnly="true" showValueHelp="true" valueHelpRequest="handleLocationValueHelp"  valueState="{DataModel>/locationState}" valueStateText="{DataModel>/locationText}"  />
+				
+				
+			</form:content>
+		</form:SimpleForm>
+		<Text text="{i18n>EmailIdText}" />
+	</VBox>
+</core:FragmentDefinition>

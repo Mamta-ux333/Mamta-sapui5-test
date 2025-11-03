@@ -1,0 +1,128 @@
+<mvc:View controllerName="com.parle.raiseincident.controller.IncidentView"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.uxap"
+	xmlns:core="sap.ui.core"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:m="sap.m">
+	<ObjectPageLayout id="objectPageLayout"
+                  showHeaderContent="true"
+                  showFooter="true"
+                  upperCaseAnchorBar="true">
+		<sections>
+			<ObjectPageSection id="section1" title="Tab 1">
+				<subSections>
+					<ObjectPageSubSection id="idOverview" title="{i18n>Overview}">
+						<blocks>
+							<m:VBox class="sapUiMediumMargin">
+								<m:FormattedText htmlText="{HTMLModel>/incidentOverview}"/>
+							</m:VBox>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section2" title="Tab 2">
+				<subSections>
+					<ObjectPageSubSection id="idPersonalInfo" title="{i18n>PersonalInformation}">
+						<blocks>
+							<core:Fragment fragmentName="com.parle.raiseincident.view.fragments.PersonalInfo" type="XML"/>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section3" title="Tab 3">
+				<subSections>
+					<ObjectPageSubSection id="idSuspectInfo" title="{i18n>SuspectInformation}">
+						<blocks>
+							<core:Fragment fragmentName="com.parle.raiseincident.view.fragments.SuspectInfo" type="XML"/>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section4" title="Tab 4">
+				<subSections>
+					<ObjectPageSubSection id="idIncidentDetails" title="{i18n>IncidentDetails}">
+						<blocks>
+							<core:Fragment fragmentName="com.parle.raiseincident.view.fragments.IncidentDetails" type="XML"/>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section5" title="Tab 5">
+				<subSections>
+					<ObjectPageSubSection id="idEvidenceDocument" title="{i18n>EvidenceDocument}">
+						<blocks>
+							<m:Table id="idTableEvidence" growing="true" growingThreshold="5" items="{DataModel>/AttachDocument}">
+								<!-- Header Toolbar -->
+								<m:headerToolbar>
+									<m:Toolbar>
+										<m:Title text="{i18n>EvidenceDocumentList}" />
+										<m:ToolbarSpacer />
+										<m:Button text="{i18n>Add}" press="onAddEvidencePress" />
+									</m:Toolbar>
+								</m:headerToolbar>
+								<!-- Table Columns -->
+								<m:columns>
+									<m:Column width="6rem">
+									<m:Label text="{i18n>DocumentNo}" />
+									</m:Column>
+									<m:Column width="18rem">
+										<m:Label text="{i18n>Documents}" />
+									</m:Column>
+									<m:Column width="16rem">
+										<m:Label text="{i18n>DocumentType}" />
+									</m:Column>
+									<m:Column width="12rem">
+										<m:Label text="{i18n>Remove}" />
+									</m:Column>
+								</m:columns>
+								<!-- Table Items -->
+								<m:items>
+									<m:ColumnListItem >
+										<m:cells>
+											<m:Text text="{DataModel>DocumentNo}" />
+											<m:Link text="{DataModel>fileName}" press="onDownloadDoc" icon="sap-icon://doc-attachment" class="onleftMargin"/>
+											<m:Text text="{DataModel>documentType}" />
+											<m:Button icon="sap-icon://delete" text="" type="Transparent" tooltip="Remove" press="onListDeletePress"/>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section6" title="Tab 6">
+				<subSections>
+					<ObjectPageSubSection id="idDeclaration" title="{i18n>Declaration}">
+						<blocks>
+							<m:VBox>
+								<m:HBox>
+									<m:CheckBox selected="{DataModel>/declaration}" id="idDeclarationCheckbox" class="sapUiTinyMarginEnd" />
+									<m:Text text="{HTMLModel>/incidentDeclaration}" />
+								</m:HBox>
+							</m:VBox>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="section7" title="Tab 7">
+				<subSections>
+					<ObjectPageSubSection id="idPassword" title="{i18n>Password}">
+						<blocks>
+							<core:Fragment fragmentName="com.parle.raiseincident.view.fragments.Password" type="XML"/>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+		</sections>
+		<footer>
+			<m:Bar design="Footer">
+				<m:contentRight>
+					<m:Button text="{i18n>Submit}" type="Emphasized" press="onSubmitPress" />
+					<m:Button text="{i18n>Cancel}" id="Cancel" type="Default" press="onCancelPress" />
+				</m:contentRight>
+			</m:Bar>
+		</footer>
+	</ObjectPageLayout>
+</mvc:View>

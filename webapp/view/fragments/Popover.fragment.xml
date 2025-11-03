@@ -1,0 +1,10 @@
+
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <ResponsivePopover id="activePopover" class="sapUiContentPadding" placement="Bottom" contentHeight="20%" contentWidth="30%" title="Information">
+     
+           <Text text="{PopoverModel>/Description}" />
+   
+    </ResponsivePopover>
+</core:FragmentDefinition>

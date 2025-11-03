@@ -1,0 +1,838 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="IntranetCocService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="CompanySettings" EntityType="IntranetCocService.CompanySettings"/>
+                <EntitySet Name="ConfigurationProperties" EntityType="IntranetCocService.ConfigurationProperties"/>
+                <EntitySet Name="FAQs" EntityType="IntranetCocService.FAQs">
+                    <NavigationPropertyBinding Path="categoryDetails" Target="MasterFAQCategories"/>
+                    <NavigationPropertyBinding Path="statusDetails" Target="MasterFAQStatuses"/>
+                </EntitySet>
+                <EntitySet Name="MasterFAQCategories" EntityType="IntranetCocService.MasterFAQCategories"/>
+                <EntitySet Name="MasterFAQStatuses" EntityType="IntranetCocService.MasterFAQStatuses"/>
+                <EntitySet Name="DownloadTemplate" EntityType="IntranetCocService.DownloadTemplate"/>
+                <EntitySet Name="MasterIncidentCaseOutcomes" EntityType="IntranetCocService.MasterIncidentCaseOutcomes"/>
+                <EntitySet Name="MasterIncidentCorrectiveActions" EntityType="IntranetCocService.MasterIncidentCorrectiveActions"/>
+                <EntitySet Name="MasterIncidentDisciplinaryActions" EntityType="IntranetCocService.MasterIncidentDisciplinaryActions"/>
+                <EntitySet Name="MasterIncidentImpacts" EntityType="IntranetCocService.MasterIncidentImpacts"/>
+                <EntitySet Name="MasterIncidentLikelihoods" EntityType="IntranetCocService.MasterIncidentLikelihoods"/>
+                <EntitySet Name="MasterIncidentReportingChannels" EntityType="IntranetCocService.MasterIncidentReportingChannels"/>
+                <EntitySet Name="MasterIncidentRiskCategories" EntityType="IntranetCocService.MasterIncidentRiskCategories"/>
+                <EntitySet Name="MasterIncidentRiskPriorities" EntityType="IntranetCocService.MasterIncidentRiskPriorities"/>
+                <EntitySet Name="MasterIncidentSeverities" EntityType="IntranetCocService.MasterIncidentSeverities"/>
+                <EntitySet Name="MasterIncidentTypes" EntityType="IntranetCocService.MasterIncidentTypes">
+                    <NavigationPropertyBinding Path="violationTypeDetails" Target="MasterViolationTypes"/>
+                </EntitySet>
+                <EntitySet Name="MasterViolationTypes" EntityType="IntranetCocService.MasterViolationTypes"/>
+                <FunctionImport Name="getLoggedInUserInfo" Function="IntranetCocService.getLoggedInUserInfo"/>
+                <ActionImport Name="deleteFAQs" Action="IntranetCocService.deleteFAQs"/>
+                <ActionImport Name="uploadFAQs" Action="IntranetCocService.uploadFAQs"/>
+            </EntityContainer>
+            <EntityType Name="CompanySettings">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="companyAddress" Type="Edm.String"/>
+                <Property Name="companyTelephone" Type="Edm.String"/>
+                <Property Name="companyFax" Type="Edm.String"/>
+                <Property Name="facebookLink" Type="Edm.String"/>
+                <Property Name="twitterLink" Type="Edm.String"/>
+                <Property Name="linkedInLink" Type="Edm.String"/>
+                <Property Name="instagramLink" Type="Edm.String"/>
+                <Property Name="youtubeLink" Type="Edm.String"/>
+                <Property Name="signupDisclaimerContent" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="ConfigurationProperties">
+                <Key>
+                    <PropertyRef Name="property"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="property" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="value" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="FAQs">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="question" Type="Edm.String" MaxLength="250" Nullable="false"/>
+                <Property Name="answer" Type="Edm.String" MaxLength="1000" Nullable="false"/>
+                <Property Name="category" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="status" Type="Edm.String" MaxLength="20"/>
+                <NavigationProperty Name="categoryDetails" Type="IntranetCocService.MasterFAQCategories">
+                    <ReferentialConstraint Property="category" ReferencedProperty="category"/>
+                </NavigationProperty>
+                <NavigationProperty Name="statusDetails" Type="IntranetCocService.MasterFAQStatuses">
+                    <ReferentialConstraint Property="status" ReferencedProperty="status"/>
+                </NavigationProperty>
+                <Property Name="url" Type="Edm.String" MaxLength="300"/>
+                <Property Name="tags" Type="Edm.String" MaxLength="100"/>
+                <Property Name="applicationName" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="MasterFAQCategories">
+                <Key>
+                    <PropertyRef Name="category"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="category" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterFAQStatuses">
+                <Key>
+                    <PropertyRef Name="status"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="status" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="DownloadTemplate">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="userTemplate" Type="Edm.Stream"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentCaseOutcomes">
+                <Key>
+                    <PropertyRef Name="caseName"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="caseName" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentCorrectiveActions">
+                <Key>
+                    <PropertyRef Name="action"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="action" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentDisciplinaryActions">
+                <Key>
+                    <PropertyRef Name="action"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="action" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentImpacts">
+                <Key>
+                    <PropertyRef Name="impact"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="impact" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentLikelihoods">
+                <Key>
+                    <PropertyRef Name="likelihood"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="likelihood" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentReportingChannels">
+                <Key>
+                    <PropertyRef Name="channel"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="channel" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentRiskCategories">
+                <Key>
+                    <PropertyRef Name="category"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="category" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentRiskPriorities">
+                <Key>
+                    <PropertyRef Name="priority"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="priority" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentSeverities">
+                <Key>
+                    <PropertyRef Name="severity"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="severity" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="MasterIncidentTypes">
+                <Key>
+                    <PropertyRef Name="type"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+                <Property Name="violationType" Type="Edm.String" MaxLength="20"/>
+                <NavigationProperty Name="violationTypeDetails" Type="IntranetCocService.MasterViolationTypes">
+                    <ReferentialConstraint Property="violationType" ReferencedProperty="type"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="MasterViolationTypes">
+                <Key>
+                    <PropertyRef Name="type"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="isArchived" Type="Edm.Boolean" DefaultValue="false"/>
+                <Property Name="type" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <ComplexType Name="srv_model_LoggedInUserDetails">
+                <Property Name="id" Type="Edm.String"/>
+                <Property Name="username" Type="Edm.String"/>
+                <Property Name="firstname" Type="Edm.String"/>
+                <Property Name="lastname" Type="Edm.String"/>
+                <Property Name="email" Type="Edm.String"/>
+                <Property Name="roles" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="employeeId" Type="Edm.String"/>
+                <Property Name="accessToken" Type="Edm.String"/>
+            </ComplexType>
+            <Function Name="getLoggedInUserInfo" IsBound="false" IsComposable="false">
+                <ReturnType Type="IntranetCocService.srv_model_LoggedInUserDetails"/>
+            </Function>
+            <Action Name="deleteFAQs" IsBound="false">
+                <Parameter Name="faqIds" Type="Collection(Edm.Guid)" Nullable="false"/>
+            </Action>
+            <Action Name="uploadFAQs" IsBound="false">
+                <Parameter Name="applicationName" Type="Edm.String"/>
+                <Parameter Name="fileBase64" Type="Edm.String"/>
+                <Parameter Name="fileName" Type="Edm.String"/>
+                <Parameter Name="csv" Type="Edm.Stream"/>
+            </Action>
+            <Annotations Target="IntranetCocService.CompanySettings">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.EntityContainer/CompanySettings">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.CompanySettings/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.ConfigurationProperties/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.FAQs/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQCategories/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterFAQStatuses/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.DownloadTemplate/userTemplate">
+                <Annotation Term="Core.MediaType" String="text/csv"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.uploadFAQs()/csv">
+                <Annotation Term="Core.MediaType" String="text/csv"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCaseOutcomes/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentCorrectiveActions/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentDisciplinaryActions/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentImpacts/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentLikelihoods/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentReportingChannels/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskCategories/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentRiskPriorities/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentSeverities/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterIncidentTypes/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes">
+                <Annotation Term="Core.Description" String="Aspect to capture changes by user and name&#xA;&#xA;See https://cap.cloud.sap/docs/cds/common#aspect-managed"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="A user's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="IntranetCocService.MasterViolationTypes/isArchived">
+                <Annotation Term="Common.Label" String="Archived"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

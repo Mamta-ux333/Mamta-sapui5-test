@@ -1,0 +1,59 @@
+<core:FragmentDefinition xmlns:unified="sap.ui.unified"
+	xmlns:upload="sap.m.upload"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:smartForm="sap.ui.comp.smartform"
+	xmlns:smartField="sap.ui.comp.smartfield"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<form:SimpleForm id="idInfoSuspect" editable="true" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false" layout="ResponsiveGridLayout" columnsM="2" columnsL="3" columnsXL="3">
+		<form:content>
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>SuspectRelation}:" required="true"/>
+				<RadioButtonGroup id="idSuspectGroup" columns="2" selectedIndex="0" select="onSuspectRelationshipSelect" buttons="{path: '/MasterSuspectRelationshipTypes'}">
+					<RadioButton text="{description}">
+						<customData>
+							<core:CustomData key="type" value="{type}" writeToDom="false" />
+						</customData>
+					</RadioButton>
+
+				</RadioButtonGroup>
+				<HBox>
+					<Label text="{i18n>SuspectDetail}:" class="sapUiSmallMarginTop"/>
+					<core:Icon id="idSuspectDetailsIcon" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" width="10%">
+					</core:Icon>
+				</HBox>
+				<TextArea id="idSuspectDetail" width="100%" change="onLimitCheck" valueState="{DataModel>/suspectDetailsState}" valueStateText="{DataModel>/suspectDetailsText}" value="{DataModel>/suspectDetails}" showExceededText="true" rows="3" maxLength="500" />
+			</VBox>
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>SuspectName}:" required="true"/>
+				<VBox>
+					<Input id="idSuspectName" visible="{= !${DataModel>/isExternal} }" valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onSuspectValueHelp" valueState="{DataModel>/suspectNameState}" valueStateText="{DataModel>/suspectNameText}">
+						<!-- <tokens>
+                                            <Token id="t1" editable="false" text="{suspectList>firstName} {suspectList>lastName}" key="{suspectList>employeeId}"/>
+                                        </tokens> -->
+					</Input>
+					<Input id="idSuspectNameInput" change="onTextChange" visible="{= ${DataModel>/isExternal} }" value="{DataModel>/ExternalSuspectName}" valueState="{DataModel>/suspectNameExternalState}" valueStateText="{DataModel>/suspectNameExternalText}" maxLength="50" />
+				</VBox>
+				<HBox >
+					<Label text="{i18n>OtherInvolve}:" class="sapUiSmallMarginTop" />
+					<core:Icon id="idOtherPersonIcon" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" width="10%"></core:Icon>
+				</HBox>
+				<TextArea value="{DataModel>/otherPersonDetail}" width="100%" valueState="{DataModel>/otherPersonDetailState}" valueStateText="{DataModel>/otherPersonDetailText}" change="onLimitCheck" showExceededText="true" rows="3" maxLength="500"/>
+
+			</VBox>
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>SuspectDepartment}"/>
+				<VBox>
+					<Input id="idSuspectDept" visible="{= !${DataModel>/isExternal} }" valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onDepartmentValueHelp" />
+					<Input visible="{= ${DataModel>/isExternal} }" value="{DataModel>/ExternalSuspectDepartment}" maxLength="50" />
+				</VBox>
+			</VBox>
+		</form:content>
+	</form:SimpleForm>
+</core:FragmentDefinition>

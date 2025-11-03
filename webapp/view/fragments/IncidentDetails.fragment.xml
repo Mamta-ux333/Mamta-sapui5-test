@@ -1,0 +1,129 @@
+<core:FragmentDefinition xmlns:unified="sap.ui.unified"
+	xmlns:upload="sap.m.upload"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:smartForm="sap.ui.comp.smartform"
+	xmlns:smartField="sap.ui.comp.smartfield"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<form:SimpleForm id="idIncDetail" editable="true" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" singleContainerFullSize="false" layout="ResponsiveGridLayout" columnsM="2" columnsL="3" columnsXL="3">
+		<form:content>
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>ViolationType}:" required="true"/>
+				<ComboBox required="true" id="violationTypeComboBox" width="100%" change="onValueChange" valueState="{DataModel>/violationTypeState}" valueStateText="{DataModel>/violationTypeText}" items="{/MasterViolationTypes}" selectedKey="{path:'DataModel>/violationType',type:'sap.ui.model.type.String', constraints:{minLength:1} }">
+					<core:Item text="{description}" key="{type}" />
+				</ComboBox>
+				<Label text="{i18n>IncidentReportingChannel}:" class="sapUiSmallMarginTop" visible="{= ${DataModel>/isOthersIncidentType} }" required="true"/>
+				<ComboBox change="onValueChange" required="true" width="100%" visible="{= ${DataModel>/isOthersIncidentType} }" selectionChange="onIncidentReportingChange" valueState="{DataModel>/incidentReportingChannelState}" valueStateText="{DataModel>/incidentReportingChannelText}" items="{/MasterIncidentReportingChannels}" selectedKey="{path:'DataModel>/incidentReportingChannel',type:'sap.ui.model.type.String', constraints:{minLength:1} }">
+					<core:Item text="{description}" key="{channel}" />
+				</ComboBox>
+				<Label text="{i18n>IncidentDate}:" visible="{= !${DataModel>/isOthersIncidentType} }" class="sapUiSmallMarginTop" required="true"/>
+				<DatePicker maxDate="{DataModel>/currentDate}" visible="{= !${DataModel>/isOthersIncidentType} }" change="onDatesChange" placeholder="DD-MM-YYYY" value="{ path: 'DataModel>/incidentDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy'} }" valueState="{DataModel>/incidentDateState}" valueStateText="{DataModel>/incidentDateText}" />
+				<Label text="{i18n>SelectLocation}:" visible="{= ${DataModel>/isOthersIncidentType} }" required="true" class="sapUiSmallMarginTop"/>
+				<Input id="idSelectLocation" valueHelpOnly="true" visible="{= ${DataModel>/isOthersIncidentType} }" showValueHelp="true" valueHelpRequest="handleLocationValueHelp" valueState="{DataModel>/selectedLocationState}" valueStateText="{DataModel>/selectedLocationText}"/>
+				<Label class="sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" text="{i18n>SpecifyLocation}:" required="true" />
+				<Input visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" change="onTextChange" value="{DataModel>/specifyLocation}" valueState="{DataModel>/specifyLocationState}" valueStateText="{DataModel>/specifyLocationText}" />
+
+				<HBox>
+					<Label text="{i18n>IncidentDisption}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" required="true"/>
+					<core:Icon id="IncidentDisptionIcon2" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea change="onTextChange" width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" value="{DataModel>/incidentDiscription}" valueState="{DataModel>/incidentDiscriptionState}" valueStateText="{DataModel>/incidentDiscriptionText}" rows="3" showExceededText="true" maxLength="500"/>
+				<HBox>
+					<Label text="{i18n>Witness}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" />
+					<core:Icon id="idWitness1Icon" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea value="{DataModel>/witness}" width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" valueState="{DataModel>/witnessState}" valueStateText="{DataModel>/witnessStateText}" rows="3" showExceededText="true" maxLength="500"/>
+				<HBox>
+					<Label text="{i18n>SupportingInstance}:" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" class="sapUiSmallMarginTop" />
+					<core:Icon id="SupportingInstanceIcon2" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea width="100%" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType}  }" value="{DataModel>/supportingIncident}" valueState="{DataModel>/supportingIncidentState}" valueStateText="{DataModel>/supportingIncidentText}" rows="3" showExceededText="true" maxLength="500"/>
+			</VBox>
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>IncidentType}:" required="true"/>
+				<ComboBox required="true" change="onValueChange" width="100%" id="incidentTypeComboBox" valueState="{DataModel>/incidentTypeState}" valueStateText="{DataModel>/incidentTypeText}" items="{/MasterIncidentTypes}" selectedKey="{path:'DataModel>/incidentType',type:'sap.ui.model.type.String', constraints:{minLength:1} }">
+					<core:Item text="{description}" key="{type}" />
+				</ComboBox>
+				<Label text="{i18n>IncidentDate}:" class="sapUiSmallMarginTop" visible="{= ${DataModel>/isOthersIncidentType} }" required="true"/>
+				<DatePicker maxDate="{DataModel>/currentDate}" visible="{= ${DataModel>/isOthersIncidentType} }" change="onDatesChange" placeholder="dd-MM-yyyy" value="{ path: 'DataModel>/incidentDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy'} }" valueState="{DataModel>/incidentDateState}" valueStateText="{DataModel>/incidentDateText}" />
+				<Label text="{i18n>IncidentLocation}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isOthersIncidentType} }" required="true"/>
+				<RadioButtonGroup visible="{= !${DataModel>/isOthersIncidentType} }" columns="2" selectedIndex="0" select="onLocationSelect" buttons="{path:'/MasterIncidentLocationTypes',parameters:{sorter:{path:'createdAt',descending: true}}}">
+					<RadioButton text="{description}">
+						<customData>
+							<core:CustomData key="type" value="{type}" writeToDom="false" />
+						</customData>
+					</RadioButton>
+				</RadioButtonGroup>
+				<Label class="sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" text="{i18n>SpecifyLocation}:" required="true"/>
+				<Input width="100%" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" change="onTextChange" value="{DataModel>/specifyLocation}" valueState="{DataModel>/specifyLocationState}" valueStateText="{DataModel>/specifyLocationText}" />
+
+				<HBox>
+					<Label text="{i18n>IncidentDisption}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" required="true"/>
+					<core:Icon id="IncidentDisptionIcon1" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea change="onTextChange" width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" value="{DataModel>/incidentDiscription}" valueState="{DataModel>/incidentDiscriptionState}" valueStateText="{DataModel>/incidentDiscriptionText}" rows="3" showExceededText="true" maxLength="500"/>
+				<HBox>
+					<Label text="{i18n>SupportingInstance}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" />
+					<core:Icon id="SupportingInstanceIcon1" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" value="{DataModel>/supportingIncident}" valueState="{DataModel>/supportingIncidentState}" valueStateText="{DataModel>/supportingIncidentText}" rows="3" showExceededText="true" maxLength="500"/>
+				<HBox>
+					<Label text="{i18n>Witness}:" class="sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" />
+					<core:Icon id="idWitness2Icon" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea value="{DataModel>/witness}" width="100%" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" valueState="{DataModel>/witnessState}" valueStateText="{DataModel>/witnessStateText}" rows="3" showExceededText="true" maxLength="500"/>
+			</VBox>
+
+			<core:Title text="" />
+			<VBox>
+				<Label text="{i18n>OthersDetail}:" required="true" visible="{= ${DataModel>/isOthersIncidentType} }"/>
+				<Input change="onTextChange" width="100%" value="{DataModel>/OtherIncidentType}" valueState="{DataModel>/otherIncidentTypeState}" valueStateText="{DataModel>/otherIncidentTypeText}" visible="{= ${DataModel>/isOthersIncidentType} }"/>
+				<Label text="{i18n>IncidentReportingChannel}:" visible="{= !${DataModel>/isOthersIncidentType} }" required="true"/>
+				<ComboBox change="onValueChange" required="true" width="100%" visible="{= !${DataModel>/isOthersIncidentType} }" selectionChange="onIncidentReportingChange" valueState="{DataModel>/incidentReportingChannelState}" valueStateText="{DataModel>/incidentReportingChannelText}" items="{/MasterIncidentReportingChannels}" selectedKey="{path:'DataModel>/incidentReportingChannel',type:'sap.ui.model.type.String', constraints:{minLength:1} }">
+					<core:Item text="{description}" key="{channel}" />
+				</ComboBox>
+				<Label text="{i18n>IncidentLocation}:" class="sapUiSmallMarginTop" visible="{= ${DataModel>/isOthersIncidentType} }" required="true"/>
+				<RadioButtonGroup visible="{= ${DataModel>/isOthersIncidentType} }" id="idLocationGroup" columns="2" selectedIndex="0" select="onLocationSelect" buttons="{path:'/MasterIncidentLocationTypes',parameters:{sorter:{path:'createdAt',descending: true}}}">
+					<RadioButton text="{description}">
+						<customData>
+							<core:CustomData key="type" value="{type}" writeToDom="false" />
+						</customData>
+					</RadioButton>
+				</RadioButtonGroup>
+				<Label text="{i18n>SelectLocation}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isOthersIncidentType} }" required="true"/>
+				<Input id="idSelectLocation1" width="100%" visible="{= !${DataModel>/isOthersIncidentType} }" valueHelpOnly="true" showValueHelp="true" valueHelpRequest="handleLocationValueHelp" valueState="{DataModel>/selectedLocationState}" valueStateText="{DataModel>/selectedLocationText}"/>
+
+				<HBox>
+					<Label text="{i18n>Witness}:" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" class="sapUiSmallMarginTop" />
+					<core:Icon id="idWitnessIcon" width="10%" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea value="{DataModel>/witness}" width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" valueState="{DataModel>/witnessState}" valueStateText="{DataModel>/witnessStateText}" rows="3" showExceededText="true" maxLength="500"/>
+
+				<HBox>
+					<Label text="{i18n>SupportingInstance}:" class="sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" />
+					<core:Icon id="SupportingInstanceIcon" width="10%" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea width="100%" visible="{= !${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} || ${DataModel>/isSpecifyLocationSelected} &amp;&amp; !${DataModel>/isOthersIncidentType} }" value="{DataModel>/supportingIncident}" valueState="{DataModel>/supportingIncidentState}" valueStateText="{DataModel>/supportingIncidentText}" rows="3" showExceededText="true" maxLength="500"/>
+				<HBox>
+					<Label text="{i18n>IncidentDisption}:" class="sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" required="true"/>
+					<core:Icon id="IncidentDisptionIcon" width="10%" src="sap-icon://information" press="onActiveInfoPress" class="sapUiTinyMarginBegin sapUiSmallMarginTop" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }">
+					</core:Icon>
+				</HBox>
+				<TextArea change="onTextChange" width="100%" visible="{= ${DataModel>/isSpecifyLocationSelected} &amp;&amp; ${DataModel>/isOthersIncidentType} }" value="{DataModel>/incidentDiscription}" valueState="{DataModel>/incidentDiscriptionState}" valueStateText="{DataModel>/incidentDiscriptionText}" rows="3" showExceededText="true" maxLength="500"/>
+			</VBox>
+		</form:content>
+	</form:SimpleForm>
+</core:FragmentDefinition> 

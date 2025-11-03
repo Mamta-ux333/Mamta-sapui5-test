@@ -1,0 +1,45 @@
+<core:FragmentDefinition
+	xmlns:unified="sap.ui.unified"
+	xmlns:upload="sap.m.upload"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:smartForm="sap.ui.comp.smartform"
+	xmlns:smartField="sap.ui.comp.smartfield"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core">
+	<Dialog class="sapUiContentPadding" id="idEvidencedDoc" titleAlignment="Start" contentHeight="45%" contentWidth="48%" title="">
+		<customHeader>
+			<OverflowToolbar >
+				<Title text="{i18n>EvidenceDocument}" class="CLSdialogTitleBold" />
+			</OverflowToolbar>
+		</customHeader>
+		<content>
+				<VBox  id="vboxU" class="sapUiContentPadding sapUiSmallMargin">
+					<Label text="{i18n>AttachDocument}"/>
+				
+						<HBox class="JustifyContentEnd" width="35rem">
+							<Link text="{ModelControl>/fileName}" press="onViewUploadedFile" class="sapUiMediumMarginEnd"/>
+							<Button id="idRemove" icon="sap-icon://decline"  class="sapUiTinyMarginBeginEnd CLSBGTransparent" press="onRemoveDocPress" visible="{ModelControl>/removeUpload}"/>
+							<unified:FileUploader id="idDocUploader"  fileType="pdf,jpg,jpeg,png,gif,bmp,tiff,svg,doc,docx,xls,xlsx,csv,ppt,pptx,mp4,avi,mov,wmv,mkv,webm"
+   
+							  name="myFileUpload" uploadUrl="upload/" tooltip="Upload your file" typeMissmatch="onTypeMismatch" change="onUploadSelectionChange" icon="sap-icon://upload" iconOnly="true" buttonOnly="true" class="CLSBGTransparent"/>
+						</HBox>
+                      
+					
+					
+					  <Text text="{i18n>Note}" class="boldText sapUiSmallMarginTop" />
+                    <Label text="{i18n>DocType}"/>
+                    <Label text="{i18n>DocSize}" />
+                    <Label text="{i18n>VideoLimit}" />
+                     <Label text="{i18n>MaxLimit}" />
+					
+				</VBox>
+		</content>
+		<buttons>
+		    <Button text="{i18n>Upload}" type="Emphasized" press="onUploadPress" />
+			<Button text="{i18n>Close}" press="onUploadClose" />
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>
